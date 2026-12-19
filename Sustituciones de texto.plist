@@ -1309,6 +1309,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Nehomar  Hernandez</string>
+		<key>shortcut</key>
+		<string>nneo</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Noticiero Venevision (El Canal de Youtube)</string>
 		<key>shortcut</key>
 		<string>nno</string>
