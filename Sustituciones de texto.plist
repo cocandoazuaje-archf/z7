@@ -306,6 +306,12 @@ Cuento con más de 10 años de experiencia en desarrollo FullStack, con habilida
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Cayetana</string>
+		<key>shortcut</key>
+		<string>ccay</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>* linux diploma-terminal
 * Bash
 * Powershell * Fundamentos en DevOps y Arquitectura de Microservicios
