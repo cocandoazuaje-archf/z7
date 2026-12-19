@@ -1,0 +1,4 @@
+git add .
+git commit -m cambiando_susti
+git checkout -B main
+git push -f -u origin main
