@@ -1321,6 +1321,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Nitu Pérez Osuna</string>
+		<key>shortcut</key>
+		<string>nni</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Noticiero Venevision (El Canal de Youtube)</string>
 		<key>shortcut</key>
 		<string>nno</string>
