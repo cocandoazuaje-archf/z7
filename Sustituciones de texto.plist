@@ -72,6 +72,12 @@
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Alejandro Marcano</string>
+		<key>shortcut</key>
+		<string>aale</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Angular</string>
 		<key>shortcut</key>
 		<string>aan</string>
