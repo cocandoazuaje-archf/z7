@@ -766,6 +766,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Fabian</string>
+		<key>shortcut</key>
+		<string>ffab</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Factores de  Poder</string>
 		<key>shortcut</key>
 		<string>ffac</string>
