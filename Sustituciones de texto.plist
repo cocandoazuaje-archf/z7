@@ -898,6 +898,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Hasta que Caiga la Tirania</string>
+		<key>shortcut</key>
+		<string>hhast</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Azure Pipelines (CI/CD), Azure Repos, Git, Vagrant, Jenkins, Terraform, AWS (EC2, S3, Grupos de Seguridad, IAM, AMI, RDS), , Bash, PowerShell, VirtualBox, VMware, Docker, Java, Spring Boot, Postman, MySQL, PostgreSQL, Nginx</string>
 		<key>shortcut</key>
 		<string>hher</string>
@@ -1934,6 +1940,18 @@ mmt</string>
 		<string>vmware</string>
 		<key>shortcut</key>
 		<string>vvm</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>Wender Enrrique</string>
+		<key>shortcut</key>
+		<string>wwe</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>Wender Enrrique</string>
+		<key>shortcut</key>
+		<string>wwen</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
