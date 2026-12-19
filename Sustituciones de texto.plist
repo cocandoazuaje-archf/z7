@@ -1037,6 +1037,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Jaime Bayly</string>
+		<key>shortcut</key>
+		<string>jjai</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>java</string>
 		<key>shortcut</key>
 		<string>jjav</string>
