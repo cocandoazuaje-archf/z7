@@ -898,6 +898,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Guillermo Beltrán </string>
+		<key>shortcut</key>
+		<string>ggu</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>$HOME</string>
 		<key>shortcut</key>
 		<string>hh</string>
