@@ -66,6 +66,12 @@
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Abriendo Puertas</string>
+		<key>shortcut</key>
+		<string>aab</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Angular y AngularJs</string>
 		<key>shortcut</key>
 		<string>aaj</string>
