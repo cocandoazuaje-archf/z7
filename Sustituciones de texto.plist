@@ -1103,6 +1103,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Jorge Agobian</string>
+		<key>shortcut</key>
+		<string>jjo</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Java y SpringBoot</string>
 		<key>shortcut</key>
 		<string>jjs</string>
