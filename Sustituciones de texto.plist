@@ -652,6 +652,12 @@ _ linux diploma-terminal.pd</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Dios dado cabello. </string>
+		<key>shortcut</key>
+		<string>ddio</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>AV. SANTA ROSA EDIF: 634, DPTO 816, Santiago de Chile</string>
 		<key>shortcut</key>
 		<string>ddir</string>
