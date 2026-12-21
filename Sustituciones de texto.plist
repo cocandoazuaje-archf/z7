@@ -796,6 +796,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Fausto Malave</string>
+		<key>shortcut</key>
+		<string>ffau</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>fedora</string>
 		<key>shortcut</key>
 		<string>ffe</string>
