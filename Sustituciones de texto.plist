@@ -1926,6 +1926,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Union Radio |Ginette Gonzalez</string>
+		<key>shortcut</key>
+		<string>uurggi</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>vagrant</string>
 		<key>shortcut</key>
 		<string>vva</string>
