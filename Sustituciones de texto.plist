@@ -682,6 +682,12 @@ _ linux diploma-terminal.pd</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Edruardo Rodriguez</string>
+		<key>shortcut</key>
+		<string>eedur</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Elca4680</string>
 		<key>shortcut</key>
 		<string>eelca46</string>
