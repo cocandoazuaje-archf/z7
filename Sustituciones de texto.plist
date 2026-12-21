@@ -1836,6 +1836,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Telemundo</string>
+		<key>shortcut</key>
+		<string>tte</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>+56 9 68002846</string>
 		<key>shortcut</key>
 		<string>ttel</string>
