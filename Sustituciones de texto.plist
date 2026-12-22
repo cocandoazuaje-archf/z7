@@ -72,6 +72,12 @@
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Acquaviva</string>
+		<key>shortcut</key>
+		<string>aacq</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Angular y AngularJs</string>
 		<key>shortcut</key>
 		<string>aaj</string>
