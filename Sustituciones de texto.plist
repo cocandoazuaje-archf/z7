@@ -1242,6 +1242,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Maibord Petit</string>
+		<key>shortcut</key>
+		<string>mmai</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>carloseocando@gmail.com</string>
 		<key>shortcut</key>
 		<string>mmail</string>
