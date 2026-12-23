@@ -408,7 +408,27 @@ function xcompare {
     fi
 }
 
+# ============================================================
+# COMPARAR DOS VALORES CON ZENITY (con ayuda usando ?, -h, --help)
+# ============================================================
 function xcomparezen {
+    if [[ "$1" == "?" || "$1" == "-h" || "$1" == "--help" ]]; then
+        cat <<'EOF'
+Uso: xcomparezen [?]
+
+Abre dos cuadros de diálogo con Zenity para ingresar dos valores y
+comparar si son iguales o diferentes.
+
+Opciones:
+  ? , -h , --help   Muestra esta ayuda y sale.
+
+Códigos de salida:
+  0   Valores comparados (iguales o diferentes).
+  1   Cancelación en diálogo, campo vacío o error de ejecución.
+EOF
+        return 0
+    fi
+
     local valor1 valor2
     valor1=$(zenity --entry --title="Comparación" --text="Ingrese el primer valor:" 2>/dev/null) || return 1
     valor2=$(zenity --entry --title="Comparación" --text="Ingrese el segundo valor:" 2>/dev/null) || return 1
@@ -1523,4 +1543,65 @@ function xgrepzen {
         --height=500 \
         --font="Monospace 10" \
         2>/dev/null <<< "$resultado"
+}
+
+# ============================================================
+# CREAR VIDEO ESTÁTICO DESDE IMAGEN Y AUDIO (FFMPEG)
+# Autor: Carlos Eduardo Ocando Azuaje
+# Descripción:
+#   - Convierte una imagen (.jpg) y un audio (.mp3) en .mp4
+#   - Ajusta dimensiones a valores pares para libx264/yuv420p
+#   - Soporta ayuda rápida con '?', '-?', '-h' y '--help'
+# ============================================================
+function crear_video_estatico {
+  # ==========================================================
+  # AYUDA RÁPIDA
+  # ==========================================================
+  if [[ "$1" == "?" || "$1" == "-?" || "$1" == "-h" || "$1" == "--help" ]]; then
+    echo "Uso: crear_video_estatico <imagen.jpg> <audio.mp3> [salida.mp4]"
+    return 0
+  fi
+
+  # ==========================================================
+  # PARÁMETROS DE ENTRADA
+  # ==========================================================
+  local imagen="$1"
+  local audio="$2"
+  local salida="${3:-}"
+
+  # ==========================================================
+  # VALIDACIONES DE ARGUMENTOS Y ARCHIVOS
+  # ==========================================================
+  if [[ -z "$imagen" || -z "$audio" ]]; then
+    echo "Uso: crear_video_estatico <imagen.jpg> <audio.mp3> [salida.mp4]" >&2
+    return 1
+  fi
+
+  if [[ ! -f "$imagen" ]]; then
+    echo "Error: no se encontró la imagen '$imagen'" >&2
+    return 1
+  fi
+
+  if [[ ! -f "$audio" ]]; then
+    echo "Error: no se encontró el audio '$audio'" >&2
+    return 1
+  fi
+
+  # ==========================================================
+  # RESOLUCIÓN DE NOMBRE DE SALIDA
+  # ==========================================================
+  if [[ -z "$salida" ]]; then
+    local base="${imagen%.*}"
+    salida="${base}.mp4"
+  fi
+
+  # ==========================================================
+  # CODIFICACIÓN CON FFMPEG
+  # ==========================================================
+  ffmpeg -loop 1 -i "$imagen" -i "$audio" \
+    -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+    -c:v libx264 -tune stillimage \
+    -c:a aac -b:a 192k \
+    -pix_fmt yuv420p \
+    -shortest "$salida"
 }
