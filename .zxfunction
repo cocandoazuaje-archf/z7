@@ -1567,7 +1567,7 @@ function crear_video_estatico {
   # ==========================================================
   local imagen="$1"
   local audio="$2"
-  local salida="${3:-}"
+  local salida="$3"
 
   # ==========================================================
   # VALIDACIONES DE ARGUMENTOS Y ARCHIVOS
