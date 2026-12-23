@@ -417,6 +417,18 @@ system_profiler SPPowerDataType |grep -i 'Cycle Count'
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string> Clint Eastwood</string>
+		<key>shortcut</key>
+		<string>ccle</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>Clint Eastwood</string>
+		<key>shortcut</key>
+		<string>ccli</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Carlos Ocando</string>
 		<key>shortcut</key>
 		<string>cco</string>
