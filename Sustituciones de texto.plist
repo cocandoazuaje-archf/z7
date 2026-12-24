@@ -1097,6 +1097,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Isa  Marcial</string>
+		<key>shortcut</key>
+		<string>iisa</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>JavaScript</string>
 		<key>shortcut</key>
 		<string>jja</string>
