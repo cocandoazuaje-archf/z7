@@ -1394,6 +1394,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Nate Gentile</string>
+		<key>shortcut</key>
+		<string>nnat</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>react nextjs</string>
 		<key>shortcut</key>
 		<string>nne</string>
