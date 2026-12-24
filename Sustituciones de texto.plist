@@ -1878,6 +1878,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Tech Santos</string>
+		<key>shortcut</key>
+		<string>ttec</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>+56 9 68002846</string>
 		<key>shortcut</key>
 		<string>ttel</string>
