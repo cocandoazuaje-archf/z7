@@ -1514,6 +1514,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Patricia Janiot</string>
+		<key>shortcut</key>
+		<string>ppat</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>ponle  color</string>
 		<key>shortcut</key>
 		<string>ppco</string>
