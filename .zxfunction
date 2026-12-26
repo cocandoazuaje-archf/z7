@@ -355,12 +355,11 @@ function xgrepgpt {
     echo "🔎 **** Buscando: $search"
     echo "======================================"
 
-    sudo grep -rin --color=always \
-        --binary-files=without-match \
-        --exclude-dir=node_modules \
-        --exclude-dir=.git \
-        -- "$search" .
-}
+    sudo grep -irin --color=always \
+    --binary-files=without-match \
+    --exclude-dir=node_modules \
+    --exclude-dir=.git \
+    -- "$search" .
 
 function xgrep {
     if [[ -z "$1" ]]; then
@@ -1480,69 +1479,101 @@ function divave {
 # Opciones:    -i  Ignora mayúsculas y minúsculas en la búsqueda.
 #              ?   Muestra la ayuda en pantalla.
 # ==============================================================================
-function xgrepzen {
-    local archivo patron resultado case_flag=""
 
-    # Ayuda rápida si recibe ?, -h o --help
-    if [[ "${1:-}" == "?" || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
-        echo "Uso: xgrepzen [-i | ?]"
-        echo "  -i   Ignora mayúsculas y minúsculas en la búsqueda."
-        echo "  ?    Muestra esta ayuda."
-        echo "Ejemplo: xgrepzen  nombre_archivo.txt y cadena_a_buscar"
-        return 0
-    fi
 
-    if ! command -v zenity >/dev/null 2>&1; then
-        echo "Error: zenity no está instalado." >&2
+# function xgrepzen {
+#     local archivo patron resultado
+
+#     # Ayuda
+#     if [[ "${1:-}" == "?" || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+#         echo "Uso: xgrepzen"
+#         echo "Busca texto ignorando mayúsculas y minúsculas."
+#         echo "Ejemplo: xgrepzen"
+#         return 0
+#     fi
+
+#     # Verificar Zenity
+#     if ! command -v zenity >/dev/null 2>&1; then
+#         echo "Error: zenity no está instalado." >&2
+#         return 1
+#     fi
+
+#     # Seleccionar archivo
+#     archivo=$(zenity --file-selection \
+#         --title="Selecciona un archivo" \
+#         2>/dev/null) || return 0
+
+#     [[ -z "$archivo" ]] && return 0
+
+#     if [[ ! -f "$archivo" ]]; then
+#         zenity --error --text="El archivo no existe." 2>/dev/null
+#         return 1
+#     fi
+
+#     # Introducir patrón
+#     patron=$(zenity --entry \
+#         --title="Buscar con grep" \
+#         --text="Ingresa el texto que deseas buscar:" \
+#         2>/dev/null) || return 0
+
+#     if [[ -z "$patron" ]]; then
+#         zenity --error --text="No ingresaste texto." 2>/dev/null
+#         return 1
+#     fi
+
+#     # Buscar ignorando mayúsculas/minúsculas
+# resultado=$(/usr/bin/grep -i -n -F -- "$patron" "$archivo" 2>/dev/null)
+# local estado=$?
+
+
+#     if [[ $estado -eq 1 ]]; then
+#         zenity --info \
+#             --title="Sin resultados" \
+#             --text="No se encontraron coincidencias para: $patron" \
+#             2>/dev/null
+#         return 0
+#     elif [[ $estado -gt 1 ]]; then
+#         zenity --error \
+#             --title="Error" \
+#             --text="No se pudo realizar la búsqueda." \
+#             2>/dev/null
+#         return 1
+#     fi
+
+#     # Copiar al portapapeles en macOS
+#     if command -v pbcopy >/dev/null 2>&1; then
+#         printf '%s\n' "$resultado" | pbcopy
+#     fi
+
+#     # Mostrar resultados
+#     zenity --text-info \
+#         --title="Resultados: $patron" \
+#         --width=800 \
+#         --height=500 \
+#         --font="Monospace 10" \
+#         <<< "$resultado"
+
+#     return 0
+# }
+
+
+# Busca texto ignorando mayúsculas y minúsculas
+
+function xgrepzen2 {
+    if [[ $# -lt 2 ]]; then
+        echo "Uso: xgrepzen2 archivo patron"
         return 1
     fi
 
-    # Soporte opcional: xgrepzen -i para ignorar mayúsculas/minúsculas
-    if [[ "${1:-}" == "-i" ]]; then
-        case_flag="-i"
-    fi
+    local archivo="$1"
+    local patron="$2"
 
-    # 1. Seleccionar archivo (diálogo tipo Finder / selector)
-    archivo=$(zenity --file-selection \
-        --title="Selecciona un archivo" \
-        2>/dev/null) || return 0
-
-    [[ -z "$archivo" ]] && return 0
-
-    # 2. Pedir cadena para grep
-    patron=$(zenity --entry \
-        --title="Buscar con grep" \
-        --text="Ingresa la cadena o expresión regular a buscar:" \
-        2>/dev/null) || return 0
-
-    if [[ -z "$patron" ]]; then
-        zenity --error --text="No ingresaste ninguna cadena de búsqueda." 2>/dev/null || true
+    if [[ ! -f "$archivo" ]]; then
+        echo "Error: archivo no encontrado: $archivo"
         return 1
     fi
 
-    # 3. cat + grep
-    resultado=$(cat -- "$archivo" | grep $case_flag -n -- "$patron" || true)
-
-    if [[ -z "$resultado" ]]; then
-        zenity --info \
-            --title="Sin resultados" \
-            --text="No se encontraron coincidencias para: $patron" \
-            2>/dev/null || true
-        return 0
-    fi
-
-    # Copiar al portapapeles en macOS (si existe pbcopy)
-    if command -v pbcopy >/dev/null 2>&1; then
-        printf '%s\n' "$resultado" | pbcopy
-    fi
-
-    # 4. Mostrar resultados en zenity
-    zenity --text-info \
-        --title="Resultados de grep: $patron" \
-        --width=800 \
-        --height=500 \
-        --font="Monospace 10" \
-        2>/dev/null <<< "$resultado"
+    grep -in --color=always -- "$patron" "$archivo"
 }
 
 # ============================================================
@@ -1553,6 +1584,7 @@ function xgrepzen {
 #   - Ajusta dimensiones a valores pares para libx264/yuv420p
 #   - Soporta ayuda rápida con '?', '-?', '-h' y '--help'
 # ============================================================
+
 function crear_video_estatico {
   # ==========================================================
   # AYUDA RÁPIDA
@@ -1567,7 +1599,7 @@ function crear_video_estatico {
   # ==========================================================
   local imagen="$1"
   local audio="$2"
-  local salida="$3"
+  local salida="${3:-}"
 
   # ==========================================================
   # VALIDACIONES DE ARGUMENTOS Y ARCHIVOS
@@ -1604,4 +1636,4 @@ function crear_video_estatico {
     -c:a aac -b:a 192k \
     -pix_fmt yuv420p \
     -shortest "$salida"
-}
+}}
