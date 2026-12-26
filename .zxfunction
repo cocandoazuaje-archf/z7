@@ -1562,10 +1562,10 @@ function divave {
 function xgrepzen2 {
     if [[ $# -lt 2 ]]; then
         echo "Uso: xgrepzen2 archivo patron"
-        return 1
+        return 1 
     fi
 
-    local archivo="$1"
+    local archivo="/Volumes/sd/Temporales/verificar_notas/texto.txt"
     local patron="$2"
 
     if [[ ! -f "$archivo" ]]; then
