@@ -1772,6 +1772,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Santiago</string>
+		<key>shortcut</key>
+		<string>ssant</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Spring Boot</string>
 		<key>shortcut</key>
 		<string>ssb</string>
