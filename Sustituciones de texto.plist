@@ -324,6 +324,12 @@ Cuento con más de 10 años de experiencia en desarrollo FullStack, con habilida
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>La Catuar</string>
+		<key>shortcut</key>
+		<string>ccat</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Cayetana</string>
 		<key>shortcut</key>
 		<string>ccay</string>
