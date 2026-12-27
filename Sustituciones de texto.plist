@@ -958,6 +958,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Henrrique  Salas</string>
+		<key>shortcut</key>
+		<string>hhe</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Azure Pipelines (CI/CD), Azure Repos, Git, Vagrant, Jenkins, Terraform, AWS (EC2, S3, Grupos de Seguridad, IAM, AMI, RDS), , Bash, PowerShell, VirtualBox, VMware, Docker, Java, Spring Boot, Postman, MySQL, PostgreSQL, Nginx</string>
 		<key>shortcut</key>
 		<string>hher</string>
