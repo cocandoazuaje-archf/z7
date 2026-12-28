@@ -1104,15 +1104,6 @@ function xrg {
     fi
 }
 
-function hhoyp {
-    if [ "$1" = "0" ] || [ "$1" = "?" ]; then
-        echo "Uso: hhoyp [?|0]"
-        return 0
-    fi
-    local texto="up_$(date)"
-    printf '%s\n' "$texto" | pbcopy
-    echo "$texto!"
-}
 
 function par {
     [[ "$1" == "?" ]] && echo "Uso: par [?]" && return 0
@@ -1221,15 +1212,7 @@ function vlcsay {
     say -f "$audio"
 }
 
-function hhoy_p {
-    if [[ "$1" == "?" ]]; then
-        echo "Uso: hhoy_p [?]"
-        return 0
-    fi
-    local v="$(hhoyp)_$1"
-    printf '%s\n' "$v" | pbcopy
-    echo "¡Texto copiado al portapapeles: $v!"
-}
+
 
 function rrutp {
     [[ "$1" == "?" ]] && echo "Uso: rrutp [?]" && return 0
@@ -1327,16 +1310,16 @@ function iina2url {
     iina "$1" && iina "$2"
 }
 
-function leer_mostrar {
-    if [[ $# -lt 2 ]]; then
-        echo 'Uso: leer_mostrar "<ruta_video>" "<ruta_texto.txt>"'
-        return 1
-    fi
-    ffplay -an -autoexit "$1" >/dev/null 2>&1 &
-    local pid_video=$!
-    say -f "$2"
-    kill "$pid_video" 2>/dev/null || true
-}
+# function leer_mostrar {
+#     if [[ $# -lt 2 ]]; then
+#         echo 'Uso: leer_mostrar "<ruta_video>" "<ruta_texto.txt>"'
+#         return 1
+#     fi
+#     ffplay -an -autoexit "$1" >/dev/null 2>&1 &
+#     local pid_video=$!
+#     say -f "$2"
+#     kill "$pid_video" 2>/dev/null || true
+# }
 
 function ggi_p {
     if [[ "$1" == '?' ]]; then
@@ -1557,24 +1540,51 @@ function divave {
 # }
 
 
-# Busca texto ignorando mayúsculas y minúsculas
+# # Busca texto ignorando mayúsculas y minúsculas
+# function xgrepzen2p {
+#     if [[ $# -lt 2 ]]; then
+#         echo "Uso: xgrepzen2 patron"
+#         return 1 
+#     fi
 
-function xgrepzen2 {
-    if [[ $# -lt 2 ]]; then
-        echo "Uso: xgrepzen2 archivo patron"
-        return 1 
+#     local archivo="/Volumes/sd/Temporales/verificar_notas/texto.txt"
+#     local patron="$1"
+
+#     if [[ ! -f "$archivo" ]]; then
+#         echo "Error: archivo no encontrado: $archivo"
+#         return 1
+#     fi
+
+#     grep -in --color=always -- "$patron" "$archivo"
+#     grepzen2 '/Volumes/sd/Temporales/verificar_notas/texto.txt' "$1"
+
+# }
+
+cat > "$HOME/.config/zsh/functions/grepzen2" <<'EOF'
+grepzen2() {
+    local archivo="/Volumes/sd/Temporales/verificar_notas/texto.txt"
+
+    if [[ "${1:-}" == "?" || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+        echo "Uso: grepzen2 'texto a buscar'"
+        echo "Busca ignorando mayúsculas y minúsculas."
+        return 0
     fi
 
-    local archivo="/Volumes/sd/Temporales/verificar_notas/texto.txt"
-    local patron="$2"
-
-    if [[ ! -f "$archivo" ]]; then
-        echo "Error: archivo no encontrado: $archivo"
+    if [[ -z "${1:-}" ]]; then
+        echo "Error: debes indicar el texto que deseas buscar."
         return 1
     fi
 
-    grep -in --color=always -- "$patron" "$archivo"
+    if [[ ! -f "$archivo" ]]; then
+        echo "Archivo no encontrado: $archivo"
+        return 1
+    fi
+
+    grep -in --color=always -- "$1" "$archivo"
 }
+EOF
+
+
 
 # ============================================================
 # CREAR VIDEO ESTÁTICO DESDE IMAGEN Y AUDIO (FFMPEG)
@@ -1637,3 +1647,45 @@ function crear_video_estatico {
     -pix_fmt yuv420p \
     -shortest "$salida"
 }}
+
+function hhoy_p {
+    if [[ "$1" == "?" || -z "$1" ]]; then
+        echo "Uso: hhoy_p <texto>"
+        return 0
+    fi
+
+    local fecha_hora="$(date '+%Y-%m-%d %H:%M:%S')"
+    local v="$(hhoyp)_${fecha_hora}_$1"
+
+    printf '%s\n' "$v" | pbcopy
+
+    echo "¡Texto copiado al portapapeles!"
+    printf '%s\n' "$v"
+}
+
+function leer_mostrar_texto_to_archivo {
+  local video="$1"
+  local archivo_texto="$2"
+
+  if [[ -z "$video" || -z "$archivo_texto" ]]; then
+    echo "Uso: leer_mostrar2 <video.mp4> <archivo.txt>" >&2
+    return 1
+  fi
+
+  if [[ ! -f "$video" ]]; then
+    echo "Video no encontrado: $video" >&2
+    return 1
+  fi
+
+  if [[ ! -f "$archivo_texto" ]]; then
+    echo "Archivo de texto no encontrado: $archivo_texto" >&2
+    return 1
+  fi
+
+  echo "Video: $video"
+  echo "--- Contenido de $archivo_texto ---"
+  cat "$archivo_texto"
+
+  echo "--- Pistas de subtítulos en $video ---"
+  ffprobe -v error -select_streams s -show_entries stream=index,codec_name -of csv=p=0 "$video"
+}
