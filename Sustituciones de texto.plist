@@ -1760,6 +1760,18 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>RTEV</string>
+		<key>shortcut</key>
+		<string>rrt</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>RTVE </string>
+		<key>shortcut</key>
+		<string>rrtv</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>26675657-7</string>
 		<key>shortcut</key>
 		<string>rrut</string>
