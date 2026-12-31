@@ -1254,6 +1254,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>M1 Pro</string>
+		<key>shortcut</key>
+		<string>mm1</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>MacBook Pro</string>
 		<key>shortcut</key>
 		<string>mma</string>
