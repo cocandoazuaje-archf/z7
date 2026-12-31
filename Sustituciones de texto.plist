@@ -496,6 +496,12 @@ Si no recibe parámetros, debe explicar cómo se usa, Debes usar functionaw  y n
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Cuba</string>
+		<key>shortcut</key>
+		<string>ccu</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Carlos Eduardo Ocando Azuaje
 26675657-7
 +56 9 68002846
