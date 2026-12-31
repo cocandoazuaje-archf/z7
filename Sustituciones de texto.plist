@@ -1363,6 +1363,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Milei</string>
+		<key>shortcut</key>
+		<string>mmi</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>4830310039973558</string>
 		<key>shortcut</key>
 		<string>mmn</string>
