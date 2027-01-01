@@ -1266,6 +1266,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>MacPaw</string>
+		<key>shortcut</key>
+		<string>mmac</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Re0808ri5678$</string>
 		<key>shortcut</key>
 		<string>mmae</string>
